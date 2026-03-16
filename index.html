@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TikTok Shop</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .screen.active { display: flex; }
+
+        /* ===== SCREEN 1: APPLY ===== */
+        .apply-screen {
+            padding-top: 40px;
+            padding-bottom: 30px;
+        }
+
+        .illustration {
+            width: 180px;
+            height: 160px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* SVG illustration of people with shopping bag */
+        .illust-svg { width: 100%; height: 100%; }
+
+        .apply-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #161823;
+            text-align: center;
+            line-height: 1.35;
+            margin-bottom: 16px;
+        }
+
+        .apply-desc {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            max-width: 340px;
+        }
+
+        .eligibility-text {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            max-width: 340px;
+        }
+
+        .eligibility-text strong {
+            color: #161823;
+            font-weight: 600;
+        }
+
+        .requirements {
+            width: 100%;
+            max-width: 340px;
+            margin-bottom: 24px;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+        }
+
+        .req-check {
+            color: #b0b0b0;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .req-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .apply-btn {
+            width: 100%;
+            max-width: 340px;
+            padding: 16px;
+            background: #e02020;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .apply-btn:hover {
+            background: #c41818;
+            box-shadow: 0 4px 15px rgba(224,32,32,0.35);
+        }
+
+        /* ===== SCREEN 2: LOADING ===== */
+        .loading-screen {
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .loading-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+
+        .dot-pink {
+            background: #f5b0b0;
+            animation-delay: 0s;
+        }
+
+        .dot-cyan {
+            background: #b0f0f0;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* ===== SCREEN 3: THANKS ===== */
+        .thanks-screen {
+            justify-content: center;
+            padding-bottom: 40px;
+        }
+
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .check-circle svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .thanks-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #161823;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .thanks-desc {
+            font-size: 14px;
+            color: #888;
+            text-align: center;
+            line-height: 1.65;
+            margin-bottom: 40px;
+            max-width: 320px;
+        }
+
+        .done-btn {
+            width: 100%;
+            max-width: 340px;
+            padding: 16px;
+            background: #e02020;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .done-btn:hover {
+            background: #c41818;
+            box-shadow: 0 4px 15px rgba(224,32,32,0.35);
+        }
+
+        /* ===== SCREEN 4: CONGRATULATIONS ===== */
+        .congrats-screen {
+            justify-content: center;
+            padding-bottom: 60px;
+        }
+
+        .congrats-popper {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: popperBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes popperBounce {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-8deg) scale(1.05); }
+            75% { transform: rotate(8deg) scale(1.05); }
+        }
+
+        .congrats-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #161823;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .congrats-desc {
+            font-size: 15px;
+            color: #888;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .congrats-sub {
+            font-size: 14px;
+            color: #999;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .confetti-piece.active {
+            animation: confettiFall var(--duration) ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { opacity: 1; top: -5%; transform: translateX(0) rotate(0deg); }
+            80% { opacity: 1; }
+            100% { opacity: 0; top: 105%; transform: translateX(var(--drift)) rotate(var(--spin)); }
+        }
+
+        /* Top border line */
+        .top-line {
+            width: 100%;
+            height: 2px;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: Apply -->
+    <div class="screen apply-screen active" id="screen1">
+        <!-- Illustration -->
+        <div class="illustration">
+            <svg class="illust-svg" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Person 1 (left) with music note -->
+                <circle cx="65" cy="55" r="14" fill="#fff" stroke="#222" stroke-width="2.5"/>
+                <line x1="65" y1="69" x2="65" y2="115" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="65" y1="85" x2="40" y2="100" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="65" y1="85" x2="85" y2="75" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="65" y1="115" x2="50" y2="150" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="65" y1="115" x2="80" y2="150" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Music note -->
+                <circle cx="38" cy="35" r="5" fill="#69e0e0"/>
+                <line x1="43" y1="35" x2="43" y2="18" stroke="#69e0e0" stroke-width="2"/>
+                <path d="M43 18 Q50 15, 48 22" stroke="#69e0e0" stroke-width="2" fill="none"/>
+                <!-- Sparkle lines -->
+                <line x1="28" y1="28" x2="22" y2="22" stroke="#222" stroke-width="1.5"/>
+                <line x1="25" y1="35" x2="18" y2="35" stroke="#222" stroke-width="1.5"/>
+                <line x1="28" y1="42" x2="22" y2="48" stroke="#222" stroke-width="1.5"/>
+
+                <!-- Person 2 (center/right) -->
+                <circle cx="115" cy="50" r="14" fill="#fff" stroke="#222" stroke-width="2.5"/>
+                <line x1="115" y1="64" x2="115" y2="110" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="115" y1="80" x2="95" y2="95" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="115" y1="80" x2="140" y2="70" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="115" y1="110" x2="100" y2="150" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="115" y1="110" x2="130" y2="150" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Shopping bag (pink) -->
+                <rect x="135" y="80" width="40" height="45" rx="4" fill="#f7a8c4" stroke="#222" stroke-width="2"/>
+                <path d="M145 80 V72 Q155 60, 165 72 V80" fill="none" stroke="#222" stroke-width="2"/>
+
+                <!-- Person 3 (small, behind) -->
+                <circle cx="140" cy="45" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+                <line x1="140" y1="53" x2="140" y2="75" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h1 class="apply-title">Highlight products with TikTok Shop</h1>
+
+        <p class="apply-desc">
+            TikTok Shop allows creators like you to showcase your favorite products. When you join, you'll be able to share shoppable products with viewers in your videos. To facilitate your connection with sellers and agencies, your basic info, your LIVE and video data and relevant performance data will be shared with sellers and agencies through Creator Marketplace.
+        </p>
+
+        <p class="eligibility-text">
+            To be eligible, accounts must be in good standing, follow our <strong>Community Guidelines</strong>, and meet the following requirements:
+        </p>
+
+        <div class="requirements">
+            <div class="requirement">
+                <span class="req-check">&#10003;</span>
+                <span class="req-text">Have over 1000 followers</span>
+            </div>
+            <div class="requirement">
+                <span class="req-check">&#10003;</span>
+                <span class="req-text">Be at least 18 years old</span>
+            </div>
+        </div>
+
+        <button class="apply-btn" onclick="goToLoading()">Apply</button>
+    </div>
+
+    <!-- SCREEN 2: Loading -->
+    <div class="screen loading-screen" id="screen2">
+        <div class="loading-dots">
+            <div class="loading-dot dot-pink"></div>
+            <div class="loading-dot dot-cyan"></div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: Thanks -->
+    <div class="screen thanks-screen" id="screen3">
+        <div class="check-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <h2 class="thanks-title">Thanks for applying</h2>
+        <p class="thanks-desc">
+            Your application will be reviewed within the next 7 days and you'll receive a notification about your application status.
+        </p>
+        <button class="done-btn" onclick="goToCongrats()">Done</button>
+    </div>
+
+    <!-- SCREEN 4: Congratulations -->
+    <div class="screen congrats-screen" id="screen4">
+        <div class="congrats-popper">🎉</div>
+        <h2 class="congrats-title">Congratulations!</h2>
+        <p class="congrats-desc">Your application was approved.</p>
+        <p class="congrats-sub">You can now showcase products in your profile and share them in your videos.</p>
+    </div>
+
+    <!-- Confetti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function goToLoading() {
+            showScreen('screen2');
+            setTimeout(() => {
+                showScreen('screen3');
+            }, 2000);
+        }
+
+        function goToCongrats() {
+            showScreen('screen4');
+            setTimeout(launchConfetti, 300);
+        }
+
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            const colors = ['#e02020','#ff6b35','#ffe135','#4caf50','#69e0e0','#f7a8c4','#c49a6c','#aaa'];
+            const shapes = [
+                {w:8, h:20, r:2},
+                {w:10, h:10, r:50},
+                {w:6, h:6, r:1},
+                {w:4, h:24, r:2},
+            ];
+
+            for (let wave = 0; wave < 3; wave++) {
+                setTimeout(() => {
+                    for (let i = 0; i < 50; i++) {
+                        const piece = document.createElement('div');
+                        piece.classList.add('confetti-piece');
+                        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                        piece.style.left = Math.random() * 100 + '%';
+                        piece.style.width = shape.w + 'px';
+                        piece.style.height = shape.h + 'px';
+                        piece.style.borderRadius = shape.r + '%';
+                        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        piece.style.setProperty('--drift', (Math.random() * 300 - 150) + 'px');
+                        piece.style.setProperty('--spin', (Math.random() * 1080 - 540) + 'deg');
+                        piece.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                        piece.style.animationDelay = (Math.random() * 1.5) + 's';
+                        container.appendChild(piece);
+                        setTimeout(() => piece.classList.add('active'), 20);
+                    }
+                }, wave * 800);
+            }
+
+            setTimeout(() => { container.innerHTML = ''; }, 10000);
+        }
+    </script>
+</body>
+</html>
